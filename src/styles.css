@@ -175,3 +175,34 @@
 @utility text-depth {
   text-shadow: 0 2px 26px color-mix(in oklab, var(--background) 75%, transparent);
 }
+
+/* Scrolling ticker; stops when paused or when the visitor prefers reduced motion. */
+@keyframes marquee-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-slide 38s linear infinite;
+}
+
+.marquee-track[data-paused],
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+select option {
+  background-color: var(--card);
+  color: var(--card-foreground);
+}

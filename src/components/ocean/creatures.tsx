@@ -506,3 +506,74 @@ export function MarineSnow({ count, height }: { count: number; height: number })
     </points>
   );
 }
+
+const JELLY_TENTACLES = 9;
+
+function Jellyfish({ position, color, scale = 1, phase }: { position: [number, number, number]; color: string; scale?: number; phase: number }) {
+  const root = useRef<Group>(null);
+  const bell = useRef<Group>(null);
+  const tentacles = useRef<(Group | null)[]>([]);
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime + phase;
+    const pulse = Math.sin(t * 1.6);
+    if (root.current) {
+      root.current.position.y = position[1] + Math.sin(t * 0.45) * 0.6;
+      root.current.position.x = position[0] + Math.sin(t * 0.3) * 0.3;
+      root.current.rotation.z = Math.sin(t * 0.5) * 0.15;
+    }
+    if (bell.current) bell.current.scale.set(1 + pulse * 0.1, 1 - pulse * 0.12, 1 + pulse * 0.1);
+    tentacles.current.forEach((g, i) => {
+      if (g) g.rotation.x = 0.12 + pulse * 0.1 + Math.sin(t * 1.3 + i) * 0.08;
+    });
+  });
+  return (
+    <group ref={root} position={position} scale={scale}>
+      <group ref={bell}>
+        <mesh scale={[1, 0.8, 1]}>
+          <sphereGeometry args={[0.9, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2]} />
+          <meshStandardMaterial
+            color={color}
+            emissive={color}
+            emissiveIntensity={0.7}
+            roughness={0.25}
+            transparent
+            opacity={0.72}
+            side={DoubleSide}
+            depthWrite={false}
+          />
+        </mesh>
+        <mesh position={[0, 0.12, 0]} scale={[0.55, 0.5, 0.55]}>
+          <sphereGeometry args={[0.9, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
+          <meshStandardMaterial color="#ffffff" emissive={color} emissiveIntensity={1.4} transparent opacity={0.6} />
+        </mesh>
+      </group>
+      {Array.from({ length: JELLY_TENTACLES }, (_, i) => (
+        <group key={i} rotation={[0, (i / JELLY_TENTACLES) * Math.PI * 2, 0]}>
+          <group
+            position={[0, 0, 0.6]}
+            ref={(el) => {
+              tentacles.current[i] = el;
+            }}
+          >
+            <mesh position={[0, -0.95 - (i % 3) * 0.2, 0]}>
+              <cylinderGeometry args={[0.03, 0.008, 1.9 + (i % 3) * 0.4, 5]} />
+              <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.9} transparent opacity={0.8} />
+            </mesh>
+          </group>
+        </group>
+      ))}
+      <pointLight color={color} intensity={4} distance={5} position={[0, -0.3, 0]} />
+    </group>
+  );
+}
+
+/** Bioluminescent jellyfish drifting in the dark. */
+export function JellyBloom() {
+  return (
+    <group>
+      <Jellyfish position={[0, 0.8, 0]} color="#ff8fc7" scale={1.35} phase={0} />
+      <Jellyfish position={[-1.9, -1.2, -1]} color={PALETTE.glow} scale={0.85} phase={2.1} />
+      <Jellyfish position={[1.8, -1.6, 0.6]} color="#ffc27a" scale={0.7} phase={4.2} />
+    </group>
+  );
+}

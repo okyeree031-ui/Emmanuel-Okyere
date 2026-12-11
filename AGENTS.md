@@ -33,3 +33,8 @@ use the editor.
 - The 3D scene lives in `src/components/ocean/` and is loaded with `React.lazy` inside `<ClientOnly>`; page text stays server-rendered. Why: three.js cannot render on the server, and the copy must stay crawlable.
 - Scroll and pointer values are written to `scroll-state.ts` by the page and read in `useFrame`; never put them in React state. Why: per-frame state updates re-render the canvas.
 - Models are procedural (no downloaded files). Why: no CC0 whale/shipwreck source was available without an API key.
+- Camera position follows `sceneIndexAt` in `src/routes/index.tsx`: one `STOPS` entry and one `<Slot>` per scene, with `SECTION_COUNT` matching. Why: sections differ in height, so scroll fraction alone would desync text and scene.
+
+## Contact form
+- Briefs are validated by `src/lib/brief-schema.ts` (shared by form and server), stored in `brief_submissions` through the `submitBrief` server function with the admin client, then emailed with `notifyOwner`. Why: visitors must never read submissions, and every brief has to reach the owner.
+- Site copy and lists live in `src/data/portfolio.ts`. Why: one place to edit text, prices and form options.

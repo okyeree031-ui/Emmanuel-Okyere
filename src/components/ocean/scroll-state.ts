@@ -2,4 +2,4 @@
 // Kept outside React so scrolling never re-renders the canvas.
 export const scrollState = { progress: 0, pointerX: 0, pointerY: 0 };
 
-export const SECTION_COUNT = 5;
+export const SECTION_COUNT = 6;

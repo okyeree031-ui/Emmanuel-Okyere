@@ -4,7 +4,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { Color, FogExp2 } from "three";
 
 import { scrollState, SECTION_COUNT } from "./scroll-state";
-import { Bubbles, FishSchool, MarineSnow, Reef, Shipwreck, SunGlow, Whale } from "./creatures";
+import { Bubbles, FishSchool, JellyBloom, MarineSnow, Reef, Shipwreck, SunGlow, Whale } from "./creatures";
 
 /** Vertical world distance between two scroll sections. */
 const GAP = 14;
@@ -12,7 +12,7 @@ const CAMERA_Z = 9;
 const SCROLL_DAMPING = 4;
 
 // Water colour at each section, from sunlit surface down to the deep and back toward light.
-const WATER = ["#1f8aa6", "#12677f", "#0b4a66", "#06304a", "#0e5570"].map((c) => new Color(c));
+const WATER = ["#1f8aa6", "#12677f", "#0b4a66", "#06304a", "#08263f", "#0e5570"].map((c) => new Color(c));
 
 function sampleWater(p: number, out: Color) {
   const f = Math.min(Math.max(p, 0), 1) * (WATER.length - 1);
@@ -94,6 +94,9 @@ function World() {
         <Shipwreck />
       </Slot>
       <Slot index={4}>
+        <JellyBloom />
+      </Slot>
+      <Slot index={5}>
         <SunGlow />
         <Bubbles count={mobile ? 50 : 110} />
       </Slot>
