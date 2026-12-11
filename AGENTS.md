@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## 3D scroll scene
+- The 3D scene lives in `src/components/ocean/` and is loaded with `React.lazy` inside `<ClientOnly>`; page text stays server-rendered. Why: three.js cannot render on the server, and the copy must stay crawlable.
+- Scroll and pointer values are written to `scroll-state.ts` by the page and read in `useFrame`; never put them in React state. Why: per-frame state updates re-render the canvas.
+- Models are procedural (no downloaded files). Why: no CC0 whale/shipwreck source was available without an API key.
