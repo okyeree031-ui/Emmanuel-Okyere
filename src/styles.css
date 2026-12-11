@@ -30,8 +30,14 @@
  */
 
 @theme inline {
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  /* All text is Montserrat SemiBold: every family and weight token points at it. */
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-weight-light: 600;
+  --font-weight-normal: 600;
+  --font-weight-medium: 600;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 600;
   --shadow-glow: 0 0 28px -4px color-mix(in oklab, var(--primary) 65%, transparent);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -163,6 +169,19 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    font-weight: 600;
+  }
+
+  h1,
+  h2,
+  h3,
+  b,
+  strong,
+  button,
+  input,
+  select,
+  textarea {
+    font-weight: 600;
   }
 }
 
@@ -203,6 +222,7 @@
 }
 
 select option {
+  font-weight: 600;
   background-color: var(--card);
   color: var(--card-foreground);
 }
