@@ -6,7 +6,8 @@ import { useEffect, useId, useState, type FormEvent, type ReactNode } from "reac
 import { BUDGETS, CONTACT, INTERESTS } from "@/data/portfolio";
 import { briefSchema } from "@/lib/brief-schema";
 import { submitBrief } from "@/lib/briefs.functions";
-import { cardClass, ghostButton, Kicker, primaryButton, Section } from "./section";
+import { ghostButton, primaryButton } from "./section";
+import { SlidePanel } from "./site-panel";
 
 export type BriefPreset = { interest: string; budget: string; nonce: number };
 
@@ -24,17 +25,27 @@ type Errors = Partial<Record<keyof Fields, string>>;
 const EMPTY: Fields = { name: "", email: "", company: "", interest: "", budget: "", message: "", trap: "" };
 
 const control =
-  "min-h-12 w-full rounded-xl border border-input bg-background/60 px-4 text-base text-foreground outline-hidden transition-colors placeholder:text-muted-foreground focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-ring/50";
+  "min-h-12 w-full rounded-md border border-input bg-card px-4 text-base text-foreground outline-hidden transition-colors placeholder:text-muted-foreground focus-visible:border-foreground focus-visible:ring-2 focus-visible:ring-ring";
 
-function Field({ id, label, error, children }: { id: string; label: string; error?: string | undefined; children: ReactNode }) {
+function Field({
+  id,
+  label,
+  error,
+  children,
+}: {
+  id: string;
+  label: string;
+  error?: string | undefined;
+  children: ReactNode;
+}) {
   return (
     <div>
-      <label htmlFor={id} className="mb-2 block text-xs font-semibold tracking-[0.2em] text-foreground/75 uppercase">
+      <label htmlFor={id} className="mb-2 block text-sm font-medium tracking-tight">
         {label}
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} className="mt-2 text-sm text-primary">
+        <p id={`${id}-error`} className="mt-2 text-sm text-destructive">
           {error}
         </p>
       ) : null}
@@ -42,7 +53,16 @@ function Field({ id, label, error, children }: { id: string; label: string; erro
   );
 }
 
-export function ContactSection({ preset }: { preset: BriefPreset }) {
+/** The slide-in contact panel; the only place the brief form lives. */
+export function ContactPanel({
+  open,
+  onOpenChange,
+  preset,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  preset: BriefPreset;
+}) {
   const baseId = useId();
   const [fields, setFields] = useState<Fields>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
@@ -106,68 +126,35 @@ export function ContactSection({ preset }: { preset: BriefPreset }) {
     errors[key] ? { "aria-invalid": true, "aria-describedby": `${id}-error` } : {};
 
   return (
-    <Section id="contact" side="right">
-      <Kicker n="05">Contact</Kicker>
-      <h2 className="font-display text-5xl leading-[1.02] text-foreground lg:text-6xl">
-        Tell me what you need <em className="text-primary">in market.</em>
-      </h2>
-      <p className="mt-6 text-lg leading-relaxed text-foreground/85">
-        A product, a month of social, or a launch. A few lines is enough to start.
-      </p>
-
-      <dl className="mt-8 grid gap-x-8 gap-y-4 text-sm sm:grid-cols-2">
-        <div>
-          <dt className="font-semibold tracking-widest text-accent uppercase">Email</dt>
-          <dd className="mt-1">
-            <a className="text-foreground underline-offset-4 hover:underline" href={`mailto:${CONTACT.email}`}>
-              {CONTACT.email}
-            </a>
-          </dd>
+    <SlidePanel
+      open={open}
+      onOpenChange={onOpenChange}
+      title="Start a brief"
+      description="Send Emmanuel a short brief"
+    >
+      {reference ? (
+        <div role="status" className="mt-6">
+          <span className="inline-flex size-12 items-center justify-center rounded-full bg-accent text-accent-foreground">
+            <Check className="size-5" aria-hidden="true" />
+          </span>
+          <h2 className="mt-6 font-display text-5xl leading-[0.95] tracking-tight">Brief received.</h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Reference <span className="font-semibold text-foreground">{reference}</span>. I reply within
+            two working days.
+          </p>
+          <button type="button" onClick={() => setReference(null)} className={`${ghostButton} mt-8`}>
+            Send another
+          </button>
         </div>
-        <div>
-          <dt className="font-semibold tracking-widest text-accent uppercase">Phone</dt>
-          <dd className="mt-1">
-            <a className="text-foreground underline-offset-4 hover:underline" href={CONTACT.phoneHref}>
-              {CONTACT.phone}
-            </a>
-          </dd>
-        </div>
-        <div>
-          <dt className="font-semibold tracking-widest text-accent uppercase">LinkedIn</dt>
-          <dd className="mt-1">
-            <a
-              className="text-foreground underline-offset-4 hover:underline"
-              href={CONTACT.linkedin}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {CONTACT.linkedinLabel}
-            </a>
-          </dd>
-        </div>
-        <div>
-          <dt className="font-semibold tracking-widest text-accent uppercase">Based</dt>
-          <dd className="mt-1 text-foreground">{CONTACT.based}</dd>
-        </div>
-      </dl>
-
-      <div className={`${cardClass} mt-9 p-6 md:p-7`}>
-        {reference ? (
-          <div role="status">
-            <span className="inline-flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground">
-              <Check className="size-5" aria-hidden="true" />
-            </span>
-            <h3 className="mt-5 font-display text-4xl text-foreground">Brief received.</h3>
-            <p className="mt-3 text-lg leading-relaxed text-foreground/85">
-              Reference <span className="font-semibold text-accent">{reference}</span>. I reply within two
-              working days.
-            </p>
-            <button type="button" onClick={() => setReference(null)} className={`${ghostButton} mt-6`}>
-              Send another
-            </button>
-          </div>
-        ) : (
-          <form className="grid gap-5" onSubmit={onSubmit} noValidate>
+      ) : (
+        <>
+          <h2 className="mt-2 font-display text-5xl leading-[0.95] tracking-tight sm:text-6xl">
+            Tell me what you need <em>in market.</em>
+          </h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            A product, a month of social, or a launch. A few lines is enough to start.
+          </p>
+          <form className="mt-8 grid gap-5" onSubmit={onSubmit} noValidate>
             <div className="grid gap-5 sm:grid-cols-2">
               <Field id={`${baseId}-name`} label="Name" error={errors.name}>
                 <input
@@ -265,7 +252,7 @@ export function ContactSection({ preset }: { preset: BriefPreset }) {
               />
             </div>
             {failed ? (
-              <p role="alert" className="text-sm text-primary">
+              <p role="alert" className="text-sm text-destructive">
                 The brief could not be sent. Please try again, or email {CONTACT.email}.
               </p>
             ) : null}
@@ -273,15 +260,8 @@ export function ContactSection({ preset }: { preset: BriefPreset }) {
               {mutation.isPending ? "Sending…" : "Send the brief"}
             </button>
           </form>
-        )}
-      </div>
-
-      <footer className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-foreground/15 pt-6 text-sm text-foreground/70">
-        <p>© 2026 Emmanuel Okyere. Digital marketer and graphic designer. Accra.</p>
-        <a href="#top" className="text-foreground underline-offset-4 hover:text-accent hover:underline">
-          Back to the surface ↑
-        </a>
-      </footer>
-    </Section>
+        </>
+      )}
+    </SlidePanel>
   );
 }

@@ -29,11 +29,10 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-## 3D scroll scene
-- The 3D scene lives in `src/components/ocean/` and is loaded with `React.lazy` inside `<ClientOnly>`; page text stays server-rendered. Why: three.js cannot render on the server, and the copy must stay crawlable.
-- Scroll and pointer values are written to `scroll-state.ts` by the page and read in `useFrame`; never put them in React state. Why: per-frame state updates re-render the canvas.
-- Models are procedural (no downloaded files). Why: no CC0 whale/shipwreck source was available without an API key.
-- Camera position follows `sceneIndexAt` in `src/routes/index.tsx`: one `STOPS` entry and one `<Slot>` per scene, with `SECTION_COUNT` matching. Why: sections differ in height, so scroll fraction alone would desync text and scene.
+## Page and panels
+- The site is one page (`src/routes/index.tsx`) of sections from `src/components/portfolio/sections.tsx`; design tokens, type scale and spacing variables live in `src/styles.css`. Why: the look follows the user's agency brief, and one token file keeps it consistent.
+- The menu and the contact form are slide-in panels built on `SlidePanel` (`site-panel.tsx`, Radix Dialog). The contact form exists only in `ContactPanel`; anything that starts a brief calls `applyBrief`/`openContact` in the index route. Why: one form, with focus trapping and Escape handled by the dialog.
+- Lenis smooth scroll is created in the index route with a dynamic import, skipped for reduced motion, and stopped while a panel is open; scrollable panel content carries `data-lenis-prevent`. Why: Lenis would otherwise scroll the page behind an open panel.
 
 ## Contact form
 - Briefs are validated by `src/lib/brief-schema.ts` (shared by form and server), stored in `brief_submissions` through the `submitBrief` server function with the admin client, then emailed with `notifyOwner`. Why: visitors must never read submissions, and every brief has to reach the owner.
