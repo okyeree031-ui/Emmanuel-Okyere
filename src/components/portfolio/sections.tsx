@@ -224,6 +224,22 @@ export function ProjectsSection({
               </h3>
               {expanded ? (
                 <div id={`project-${p.id}`} className="grid gap-8 pb-10 md:grid-cols-12">
+                  {p.slides ? (
+                    <ul className="grid gap-3 sm:grid-cols-3 md:col-span-12">
+                      {p.slides.map((slide) => (
+                        <li key={slide.src} className="overflow-hidden rounded-xl border border-foreground/15">
+                          <img
+                            src={slide.src}
+                            alt={slide.alt}
+                            width={1600}
+                            height={900}
+                            loading="lazy"
+                            className="aspect-video w-full object-cover"
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                   <p className="text-xl text-foreground/85 md:col-span-6">{p.summary}</p>
                   <div className="md:col-span-5 md:col-start-8">
                     <dl className="space-y-4">
@@ -243,10 +259,17 @@ export function ProjectsSection({
                         </li>
                       ))}
                     </ul>
-                    <button type="button" onClick={() => onBrief(p.interest)} className={`${primaryButton} mt-6`}>
-                      Start a brief like this
-                      <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </button>
+                    <div className="mt-6 flex flex-wrap items-center gap-3">
+                      <button type="button" onClick={() => onBrief(p.interest)} className={primaryButton}>
+                        Start a brief like this
+                        <ArrowUpRight className="size-4" aria-hidden="true" />
+                      </button>
+                      {p.deck ? (
+                        <a href={p.deck.href} target="_blank" rel="noreferrer" className={ghostButton}>
+                          {p.deck.label}
+                        </a>
+                      ) : null}
+                    </div>
                   </div>
                 </div>
               ) : null}

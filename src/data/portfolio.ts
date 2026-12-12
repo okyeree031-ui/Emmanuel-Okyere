@@ -1,4 +1,9 @@
-export type Category = "Social" | "Design" | "Content" | "Video";
+import wonderbuildDeck from "@/assets/wonderbuild-marketing-strategy.pdf.asset.json";
+import wonderbuildSlide1 from "@/assets/wonderbuild-slide-1.jpg.asset.json";
+import wonderbuildSlide7 from "@/assets/wonderbuild-slide-7.jpg.asset.json";
+import wonderbuildSlide10 from "@/assets/wonderbuild-slide-10.jpg.asset.json";
+
+export type Category = "Strategy" | "Social" | "Design" | "Content" | "Video";
 
 export type Project = {
   id: string;
@@ -11,6 +16,10 @@ export type Project = {
   role: string;
   outcome: string;
   deliverables: string[];
+  /** 16:9 slides shown when the project is open. */
+  slides?: { src: string; alt: string }[];
+  /** Link to the full document. */
+  deck?: { href: string; label: string };
 };
 
 export const MARQUEE = [
@@ -24,6 +33,7 @@ export const MARQUEE = [
 ] as const;
 
 export const INTERESTS = [
+  "Marketing strategy",
   "Social management",
   "Brand graphics",
   "SEO and content",
@@ -40,6 +50,35 @@ export const BUDGETS = [
 ] as const;
 
 export const PROJECTS: Project[] = [
+  {
+    id: "wonderbuild",
+    title: "WonderBuild",
+    client: "Digital marketing strategy",
+    year: "2026",
+    category: "Strategy",
+    interest: "Marketing strategy",
+    summary:
+      "A 90-day digital marketing strategy for WonderBuild Interlocking Bricks. People could find the brand, but saw old posts, old photos, and no clear way to ask for a price.",
+    role: "Channel audit, audience and positioning, a four-part content engine, the plan for Facebook, LinkedIn, Google Business Profile and WhatsApp, and the weekly tracker.",
+    outcome:
+      "A plan with a number on it: 300 valid inquiries and 10 product orders in 90 days, a one-hour reply aim in business hours, and a budget split to get there.",
+    deliverables: [
+      "Channel audit",
+      "Audience map",
+      "Content engine",
+      "Channel plan",
+      "Inquiry funnel",
+      "90-day action plan",
+      "Weekly tracker",
+      "Budget split",
+    ],
+    slides: [
+      { src: wonderbuildSlide1.url, alt: "Cover slide: WonderBuild Digital Marketing Strategy, presented by Emmanuel Okyere" },
+      { src: wonderbuildSlide7.url, alt: "Slide: what Facebook, LinkedIn, Google Business Profile and WhatsApp should each do" },
+      { src: wonderbuildSlide10.url, alt: "Slide: 90-day action plan in three stages, prepare, launch and improve" },
+    ],
+    deck: { href: wonderbuildDeck.url, label: "Open the full deck (PDF, 12 slides)" },
+  },
   {
     id: "halo",
     title: "Social system",
@@ -121,7 +160,7 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export const FILTERS = ["All", "Social", "Design", "Content", "Video"] as const;
+export const FILTERS = ["All", "Strategy", "Social", "Design", "Content", "Video"] as const;
 
 export type Filter = (typeof FILTERS)[number];
 
