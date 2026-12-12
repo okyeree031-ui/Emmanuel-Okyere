@@ -41,7 +41,17 @@ export function Hero({ onBrief }: { onBrief: () => void }) {
                 Start a brief
               </button>
             </div>
-            <p className="mt-8 text-sm text-muted-foreground">Accra · Open for briefs</p>
+            <p className="mt-8 text-sm text-muted-foreground">
+              Accra · Open for briefs ·{" "}
+              <a
+                href={CONTACT.cv}
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium text-foreground underline underline-offset-4 hover:text-orange"
+              >
+                View my CV (PDF)
+              </a>
+            </p>
           </div>
 
           <dl className="grid gap-3 sm:grid-cols-3">
@@ -75,14 +85,16 @@ export function AboutSection() {
         </div>
         <div className="space-y-5 text-lg text-foreground/80 lg:col-span-5 lg:col-start-8 lg:pt-12">
           <p>
-            I am a digital marketer and graphic designer in Accra, training through Generation
-            Ghana and studying Information Technology at KNUST. I came up through hardware and
+            I am a digital marketer and graphic designer in Accra. I have designed flyers,
+            posters, banners, and business cards for clients as a freelancer since 2020, and I
+            am now training in digital marketing through Generation Ghana while studying
+            Information Technology at KNUST. I came up through hardware and
             networking, so I treat a campaign like a system: it has to be diagnosable, not just
             decorated.
           </p>
           <p>
-            The work is social, search, email, ads, and the graphics that carry them. Canva and
-            Photoshop for the picture. CapCut for the cut. Analytics for the part where we stop
+            The work is social, search, email, ads, and the graphics that carry them. Canva,
+            Photoshop, and Illustrator for the picture. CapCut and VN for the cut. Analytics for the part where we stop
             guessing.
           </p>
           <p>
@@ -362,10 +374,20 @@ export function ContactSection({ onBrief }: { onBrief: () => void }) {
             <p className="text-xl opacity-80">
               A product, a month of social, or a launch. A few lines is enough to start.
             </p>
-            <button type="button" onClick={onBrief} className={`${accentButton} mt-8`}>
-              Start a brief
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </button>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <button type="button" onClick={onBrief} className={accentButton}>
+                Start a brief
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </button>
+              <a
+                href={CONTACT.cv}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-12 items-center rounded-full border border-background/30 px-6 text-sm font-medium transition-colors hover:border-accent hover:bg-accent hover:text-accent-foreground"
+              >
+                View my CV (PDF)
+              </a>
+            </div>
           </div>
           <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
             <div>

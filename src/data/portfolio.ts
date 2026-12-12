@@ -1,3 +1,4 @@
+import cvAsset from "@/assets/emmanuel-okyere-cv.pdf.asset.json";
 import wonderbuildDeck from "@/assets/wonderbuild-marketing-strategy.pdf.asset.json";
 import wonderbuildSlide1 from "@/assets/wonderbuild-slide-1.jpg.asset.json";
 import wonderbuildSlide7 from "@/assets/wonderbuild-slide-7.jpg.asset.json";
@@ -167,7 +168,7 @@ export type Filter = (typeof FILTERS)[number];
 export const STATS = [
   { value: "KNUST", label: "Information Technology, Institute of Distance Learning" },
   { value: "2026", label: "Generation Ghana digital marketing programme" },
-  { value: "Accra", label: "Working with local teams and remote briefs" },
+  { value: "2020", label: "Freelance graphic and print design since" },
 ] as const;
 
 export const STEPS = [
@@ -185,8 +186,8 @@ export const SERVICES = [
   },
   {
     title: "Brand graphics",
-    copy: "Posts, flyers, and profile kits in Canva, Photoshop, and Figma.",
-    note: "One look, reused, instead of a new design every time.",
+    copy: "Posts, flyers, posters, banners, and business cards in Canva, Photoshop, and Illustrator.",
+    note: "For screens and for print, with artwork checked before it goes to press.",
   },
   {
     title: "SEO and content",
@@ -244,4 +245,5 @@ export const CONTACT = {
   linkedin: "https://www.linkedin.com/in/emmanuel-okyere-/",
   linkedinLabel: "emmanuel-okyere",
   based: "Accra, Ghana. Remote-friendly.",
+  cv: cvAsset.url,
 } as const;
