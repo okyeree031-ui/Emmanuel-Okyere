@@ -6,72 +6,13 @@ import {
   FILTERS,
   PROJECTS,
   SERVICES,
-  STATS,
   STEPS,
   TIERS,
   type Filter,
 } from "@/data/portfolio";
 import { accentButton, ghostButton, h2Class, Kicker, primaryButton, Section } from "./section";
 
-const STAT_TONES = ["bg-accent", "bg-orange", "bg-pink"] as const;
-
-export function Hero({ onBrief }: { onBrief: () => void }) {
-  return (
-    <section id="top" className="px-(--gutter) pt-32 pb-(--section) md:pt-44">
-      <div className="mx-auto w-full max-w-[1440px]">
-        <Kicker>Digital marketer · Graphic designer · Accra</Kicker>
-        <h1 className="font-display text-hero">
-          Hi, I&rsquo;m
-          <br />
-          <em>Emmanuel</em>
-          <span className="text-orange">.</span>
-        </h1>
-
-        <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-2 lg:items-end">
-          <div>
-            <p className="max-w-xl text-xl text-foreground/80">
-              Campaigns, graphics, and the reporting behind them — for brands that want to be
-              found, not just posted.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="#projects" className={primaryButton}>
-                View projects
-              </a>
-              <button type="button" onClick={onBrief} className={ghostButton}>
-                Start a brief
-              </button>
-            </div>
-            <p className="mt-8 text-sm text-muted-foreground">
-              Accra · Open for briefs ·{" "}
-              <a
-                href={CONTACT.cv}
-                target="_blank"
-                rel="noreferrer"
-                className="font-medium text-foreground underline underline-offset-4 hover:text-orange"
-              >
-                View my CV (PDF)
-              </a>
-            </p>
-          </div>
-
-          <dl className="grid gap-3 sm:grid-cols-3">
-            {STATS.map((stat, index) => (
-              <div
-                key={stat.value}
-                className={`flex min-h-44 flex-col justify-between rounded-xl p-5 text-foreground ${STAT_TONES[index % STAT_TONES.length] ?? "bg-accent"}`}
-              >
-                <dt className="font-condensed text-5xl leading-none font-bold uppercase">
-                  {stat.value}
-                </dt>
-                <dd className="mt-6 text-sm leading-snug">{stat.label}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </div>
-    </section>
-  );
-}
+export { Hero } from "./hero";
 
 export function AboutSection() {
   return (

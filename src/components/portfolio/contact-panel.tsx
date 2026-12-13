@@ -288,7 +288,7 @@ export function ContactPanel({
               <textarea
                 id={`${baseId}-message`}
                 name="message"
-                rows={5}
+                rows={original !== null ? 12 : 5}
                 value={fields.message}
                 readOnly={draft.isPending}
                 onChange={(e) => set("message", e.target.value)}
