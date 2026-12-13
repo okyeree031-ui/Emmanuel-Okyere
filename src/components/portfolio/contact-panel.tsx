@@ -1,9 +1,11 @@
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Check } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
 
 import { BUDGETS, CONTACT, INTERESTS } from "@/data/portfolio";
+import { draftNotesSchema } from "@/lib/brief-draft";
+import { draftBrief } from "@/lib/brief-draft.functions";
 import { briefSchema } from "@/lib/brief-schema";
 import { submitBrief } from "@/lib/briefs.functions";
 import { ghostButton, primaryButton } from "./section";
@@ -76,12 +78,65 @@ export function ContactPanel({
       if (result.ok) {
         setReference(result.reference);
         setFields(EMPTY);
+        setOriginal(null);
+        setDraftNote(null);
       } else {
         setFailed(true);
       }
     },
     onError: () => setFailed(true),
   });
+
+  // AI helper: rewrites the visitor's rough notes into a brief they can still edit.
+  const [draftNote, setDraftNote] = useState<{ tone: "info" | "error"; text: string } | null>(null);
+  const [original, setOriginal] = useState<string | null>(null);
+  const tidy = useServerFn(draftBrief);
+  const draft = useMutation({
+    mutationFn: (notes: string) => tidy({ data: { notes } }),
+    onSuccess: (result, notes) => {
+      if (!result.ok) {
+        setDraftNote({
+          tone: "error",
+          text:
+            result.reason === "busy"
+              ? "The AI helper is busy right now. Your notes are unchanged, and you can send them as they are."
+              : "The AI helper could not tidy that. Your notes are unchanged, and you can send them as they are.",
+        });
+        return;
+      }
+      setOriginal(notes);
+      setFields((current) => ({
+        ...current,
+        message: result.brief,
+        interest: current.interest || result.interest,
+      }));
+      setErrors({});
+      setDraftNote({ tone: "info", text: "Rewritten by AI from your notes. Check it and edit anything before you send." });
+    },
+    onError: () =>
+      setDraftNote({
+        tone: "error",
+        text: "The AI helper could not tidy that. Your notes are unchanged, and you can send them as they are.",
+      }),
+  });
+
+  const onTidy = () => {
+    if (draft.isPending) return;
+    const parsed = draftNotesSchema.safeParse({ notes: fields.message });
+    if (!parsed.success) {
+      setDraftNote({ tone: "error", text: parsed.error.issues[0]?.message ?? "Add some notes first." });
+      return;
+    }
+    setDraftNote(null);
+    draft.mutate(parsed.data.notes);
+  };
+
+  const onUndo = () => {
+    if (original === null) return;
+    setFields((current) => ({ ...current, message: original }));
+    setOriginal(null);
+    setDraftNote(null);
+  };
 
   useEffect(() => {
     if (!preset.nonce) return;
@@ -152,7 +207,8 @@ export function ContactPanel({
             Tell me what you need <em>in market.</em>
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            A product, a month of social, or a launch. A few lines is enough to start.
+            A product, a month of social, or a launch. Rough notes are fine: the AI helper can turn
+            them into a clear brief.
           </p>
           <form className="mt-8 grid gap-5" onSubmit={onSubmit} noValidate>
             <div className="grid gap-5 sm:grid-cols-2">
@@ -234,11 +290,38 @@ export function ContactPanel({
                 name="message"
                 rows={5}
                 value={fields.message}
+                readOnly={draft.isPending}
                 onChange={(e) => set("message", e.target.value)}
                 className={`${control} py-3`}
-                placeholder="What are you launching, and when?"
+                placeholder="Rough notes are fine. What do you need, who is it for, and by when?"
                 {...describe("message", `${baseId}-message`)}
               />
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <button
+                  type="button"
+                  onClick={onTidy}
+                  disabled={draft.isPending}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ivory px-5 text-sm font-medium transition-colors hover:bg-accent disabled:opacity-60"
+                >
+                  <Sparkles className="size-4" aria-hidden="true" />
+                  {draft.isPending ? "Writing your brief…" : "Turn my notes into a brief"}
+                </button>
+                {original !== null && !draft.isPending ? (
+                  <button
+                    type="button"
+                    onClick={onUndo}
+                    className="min-h-11 text-sm font-medium underline underline-offset-4 hover:text-orange"
+                  >
+                    Use my own words
+                  </button>
+                ) : null}
+              </div>
+              <p
+                role="status"
+                className={`mt-2 text-sm ${draftNote?.tone === "error" ? "text-destructive" : "text-muted-foreground"}`}
+              >
+                {draftNote?.text ?? ""}
+              </p>
             </Field>
             <div className="hidden" aria-hidden="true">
               <label htmlFor={`${baseId}-site`}>Leave this empty</label>
