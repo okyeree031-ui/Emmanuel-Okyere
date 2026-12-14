@@ -102,10 +102,10 @@ export function Hero({ onBrief }: { onBrief: () => void }) {
         </div>
 
         {/* Orbit of cards around the centre piece */}
-        <div className="orbit-scene relative mx-auto mt-10 h-[300px] max-w-4xl sm:h-[380px] md:mt-6 md:h-[480px]">
+        <div className="orbit-scene relative mx-auto mt-10 h-[380px] max-w-4xl sm:h-[480px] md:mt-6 md:h-[600px]">
           <div className="orbit-stage absolute inset-0">
             <div
-              className="absolute bottom-0 left-1/2 flex h-[88%] w-[clamp(150px,24vw,300px)] items-end justify-center overflow-hidden rounded-t-full bg-accent"
+              className="absolute bottom-0 left-1/2 flex h-full w-[clamp(250px,50vw,450px)] items-end justify-center"
               style={{ transform: "translateX(-50%) translateZ(0)" }}
             >
               <img
@@ -114,7 +114,7 @@ export function Hero({ onBrief }: { onBrief: () => void }) {
                 width={720}
                 height={960}
                 fetchPriority="high"
-                className="max-h-[94%] w-full object-contain object-bottom"
+                className="max-h-full w-full object-contain object-bottom"
               />
             </div>
             <div className="orbit-tilt absolute top-[76%] md:top-[66%] left-1/2 size-0" aria-hidden="true">
