@@ -104,14 +104,14 @@ function Index() {
     <div className="bg-background">
       <header className="fixed inset-x-0 top-0 z-30 border-b border-border bg-background/85 px-(--gutter) backdrop-blur-md">
         <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-4">
-          <a href="#top" className="min-w-0 truncate font-display text-2xl tracking-tight">
+          <a href="#top" className="font-display text-[clamp(18px,5.6vw,24px)] tracking-tight whitespace-nowrap">
             Emmanuel Okyere
           </a>
           <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={openContact}
-              className={`${primaryButton} hidden min-h-11 px-5 sm:inline-flex`}
+              className={`${primaryButton} min-h-11 px-5 max-sm:hidden`}
             >
               Start a brief
             </button>

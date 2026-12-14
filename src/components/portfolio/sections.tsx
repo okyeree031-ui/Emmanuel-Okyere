@@ -265,9 +265,11 @@ export function PriceSection({ onBudget }: { onBudget: (budget: string) => void 
                 </span>
               ) : null}
             </div>
-            <p className="mt-10">
+            <p className="@container mt-10">
               <span className="block text-sm opacity-70">from</span>
-              <span className="font-condensed text-7xl leading-none font-bold">{tier.price}</span>
+              <span className="block font-condensed text-[clamp(2.25rem,15cqw,4.5rem)] leading-none font-bold whitespace-nowrap">
+                {tier.price}
+              </span>
             </p>
             <p className="mt-5 opacity-80">{tier.line}</p>
             <ul
