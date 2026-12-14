@@ -1,6 +1,7 @@
 import { ArrowRight, AudioLines, Megaphone, Mail, Palette, Pause, Play, Search, Sparkle, Target, Video } from "lucide-react";
 import { useState, type CSSProperties } from "react";
 
+import portrait from "@/assets/emmanuel-portrait.webp.asset.json";
 import { CONTACT, PROJECTS } from "@/data/portfolio";
 import { ghostButton, primaryButton } from "./section";
 
@@ -101,16 +102,22 @@ export function Hero({ onBrief }: { onBrief: () => void }) {
         </div>
 
         {/* Orbit of cards around the centre piece */}
-        <div className="orbit-scene relative mx-auto mt-10 h-[300px] max-w-4xl sm:h-[380px] md:mt-6 md:h-[480px]" aria-hidden="true">
+        <div className="orbit-scene relative mx-auto mt-10 h-[300px] max-w-4xl sm:h-[380px] md:mt-6 md:h-[480px]">
           <div className="orbit-stage absolute inset-0">
             <div
-              className="absolute bottom-0 left-1/2 flex h-[88%] w-[clamp(150px,24vw,300px)] -translate-x-1/2 flex-col items-center justify-center rounded-t-full bg-foreground text-background"
+              className="absolute bottom-0 left-1/2 flex h-[88%] w-[clamp(150px,24vw,300px)] items-end justify-center overflow-hidden rounded-t-full bg-accent"
               style={{ transform: "translateX(-50%) translateZ(0)" }}
             >
-              <Sparkle className="size-7 fill-accent text-accent" />
-              <span className="mt-3 text-[clamp(44px,8vw,104px)] leading-none tracking-tighter">EO</span>
+              <img
+                src={portrait.url}
+                alt="Portrait of Emmanuel Okyere"
+                width={720}
+                height={960}
+                fetchPriority="high"
+                className="max-h-[94%] w-full object-contain object-bottom"
+              />
             </div>
-            <div className="orbit-tilt absolute top-[56%] left-1/2 size-0">
+            <div className="orbit-tilt absolute top-[76%] md:top-[66%] left-1/2 size-0" aria-hidden="true">
               <div className="orbit-ring absolute top-0 left-0 size-0">
                 {ORBIT.map((item, index) => (
                   <div key={index} className="orbit-card" style={{ "--i": index } as CSSProperties}>
@@ -161,7 +168,7 @@ export function Hero({ onBrief }: { onBrief: () => void }) {
           type="button"
           onClick={() => setPaused((value) => !value)}
           aria-pressed={paused}
-          className="absolute right-0 bottom-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-ivory px-4 text-sm transition-colors hover:bg-accent"
+          className="mx-auto mt-4 flex min-h-11 items-center gap-2 rounded-full bg-ivory px-4 text-sm transition-colors hover:bg-accent lg:absolute lg:right-0 lg:bottom-6 lg:mt-0"
         >
           {paused ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}
           {paused ? "Play motion" : "Pause motion"}
