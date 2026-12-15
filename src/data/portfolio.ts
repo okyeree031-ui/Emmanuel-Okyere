@@ -225,7 +225,7 @@ export const TIERS = [
     price: "GHS 2,400",
     budget: "Month — from GHS 2,400",
     line: "The usual way in. A month of social with reporting.",
-    points: ["Content calendar", "Graphics and captions", "One short video", "End-of-month read"],
+    points: ["Content calendar", "Graphics and captions", "One short video", "End-of-month report"],
     featured: true,
   },
   {
