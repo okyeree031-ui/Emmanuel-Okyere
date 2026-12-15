@@ -2,35 +2,20 @@ import { ArrowRight, AudioLines, Megaphone, Mail, Palette, Pause, Play, Search, 
 import { useState, type CSSProperties } from "react";
 
 import portrait from "@/assets/emmanuel-portrait.webp.asset.json";
-import { CONTACT, PROJECTS } from "@/data/portfolio";
+import { CONTACT } from "@/data/portfolio";
 import { ghostButton, primaryButton } from "./section";
 
-const slides = PROJECTS.find((p) => p.id === "wonderbuild")?.slides ?? [];
+type OrbitItem = { title: string; note: string; icon: typeof Megaphone; tone: string };
 
-type OrbitItem =
-  | { kind: "label"; title: string; note: string; icon: typeof Megaphone; tone: string }
-  | { kind: "image"; src: string };
-
-const labels: OrbitItem[] = [
-  { kind: "label", title: "Social", note: "Calendars and captions.", icon: Megaphone, tone: "bg-pink" },
-  { kind: "label", title: "Design", note: "Flyers, posters, kits.", icon: Palette, tone: "bg-accent" },
-  { kind: "label", title: "Strategy", note: "A plan with numbers.", icon: Target, tone: "bg-orange" },
-  { kind: "label", title: "Search", note: "Pages worth writing.", icon: Search, tone: "bg-accent" },
-  { kind: "label", title: "Email", note: "One ask per send.", icon: Mail, tone: "bg-pink" },
-  { kind: "label", title: "Video", note: "Cuts for Reels.", icon: Video, tone: "bg-orange" },
-];
-
-// Eight places on the ring: six services, with two slides from real work between them.
+// The service cards that turn around the portrait, evenly spaced on the ring.
 const ORBIT: OrbitItem[] = [
-  labels[0],
-  labels[1],
-  slides[0] ? { kind: "image" as const, src: slides[0].src } : labels[2],
-  labels[2],
-  labels[3],
-  labels[4],
-  slides[2] ? { kind: "image" as const, src: slides[2].src } : labels[5],
-  labels[5],
-].filter((item): item is OrbitItem => item !== undefined);
+  { title: "Social", note: "Calendars and captions.", icon: Megaphone, tone: "bg-pink" },
+  { title: "Design", note: "Flyers, posters, kits.", icon: Palette, tone: "bg-accent" },
+  { title: "Strategy", note: "A plan with numbers.", icon: Target, tone: "bg-orange" },
+  { title: "Search", note: "Pages worth writing.", icon: Search, tone: "bg-accent" },
+  { title: "Email", note: "One ask per send.", icon: Mail, tone: "bg-pink" },
+  { title: "Video", note: "Cuts for Reels.", icon: Video, tone: "bg-orange" },
+];
 
 const BADGE_TEXT = "DIGITAL MARKETER • GRAPHIC DESIGNER • ACCRA — ";
 
@@ -118,29 +103,28 @@ export function Hero({ onBrief }: { onBrief: () => void }) {
               />
             </div>
             <div className="orbit-tilt absolute top-[76%] md:top-[66%] left-1/2 size-0" aria-hidden="true">
-              <div className="orbit-ring absolute top-0 left-0 size-0">
+              <div
+                className="orbit-ring absolute top-0 left-0 size-0"
+                style={{ "--orbit-step": `${360 / ORBIT.length}deg` } as CSSProperties}
+              >
                 {ORBIT.map((item, index) => (
                   <div key={index} className="orbit-card" style={{ "--i": index } as CSSProperties}>
                     <div className="orbit-face overflow-hidden rounded-2xl border border-foreground/10 bg-card shadow-xl">
-                      {item.kind === "image" ? (
-                        <img src={item.src} alt="" width={1600} height={900} className="size-full object-cover" />
-                      ) : (
-                        <div className="flex size-full items-center gap-3 px-[9%]">
-                          <span
-                            className={`inline-flex size-[clamp(26px,3.4vw,44px)] shrink-0 items-center justify-center rounded-xl ${item.tone}`}
-                          >
-                            <item.icon className="size-1/2" />
+                      <div className="flex size-full items-center gap-3 px-[9%]">
+                        <span
+                          className={`inline-flex size-[clamp(26px,3.4vw,44px)] shrink-0 items-center justify-center rounded-xl ${item.tone}`}
+                        >
+                          <item.icon className="size-1/2" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-[clamp(13px,1.7vw,22px)] leading-tight tracking-tight">
+                            {item.title}
                           </span>
-                          <span className="min-w-0">
-                            <span className="block text-[clamp(13px,1.7vw,22px)] leading-tight tracking-tight">
-                              {item.title}
-                            </span>
-                            <span className="hidden text-[clamp(9px,0.9vw,12px)] leading-tight text-muted-foreground sm:block">
-                              {item.note}
-                            </span>
+                          <span className="hidden text-[clamp(9px,0.9vw,12px)] leading-tight text-muted-foreground sm:block">
+                            {item.note}
                           </span>
-                        </div>
-                      )}
+                        </span>
+                      </div>
                     </div>
                     <div className="orbit-face orbit-face-back rounded-2xl border border-foreground/10 bg-secondary" />
                   </div>

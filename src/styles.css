@@ -283,7 +283,7 @@
   width: var(--orbit-w);
   height: var(--orbit-h);
   margin: calc(var(--orbit-h) / -2) 0 0 calc(var(--orbit-w) / -2);
-  transform: rotateY(calc(var(--i) * 45deg)) translateZ(var(--orbit-r));
+  transform: rotateY(calc(var(--i) * var(--orbit-step, 45deg))) translateZ(var(--orbit-r));
 }
 
 .orbit-face {
