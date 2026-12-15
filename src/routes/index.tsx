@@ -15,6 +15,7 @@ import {
 } from "../components/portfolio/sections";
 import { MenuPanel } from "../components/portfolio/site-panel";
 import { FILTERS, type Filter } from "../data/portfolio";
+import { useScrollReveal } from "../hooks/use-scroll-reveal";
 
 const TITLE = "Emmanuel Okyere — Digital Marketer & Graphic Designer, Accra";
 const DESCRIPTION =
@@ -48,6 +49,7 @@ function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [preset, setPreset] = useState<BriefPreset>({ interest: "", budget: "", nonce: 0 });
+  useScrollReveal("main > section[id]:not(#top)");
   const lenisRef = useRef<Lenis | null>(null);
   const pendingTarget = useRef<string | null>(null);
 

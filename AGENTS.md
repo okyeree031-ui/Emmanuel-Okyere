@@ -37,3 +37,6 @@ use the editor.
 ## Contact form
 - Briefs are validated by `src/lib/brief-schema.ts` (shared by form and server), stored in `brief_submissions` through the `submitBrief` server function with the admin client, then emailed with `notifyOwner`. Why: visitors must never read submissions, and every brief has to reach the owner.
 - Site copy and lists live in `src/data/portfolio.ts`. Why: one place to edit text, prices and form options.
+
+## Scroll text reveal
+- `useScrollReveal` (called once in the index route) marks the innermost text blocks below the fold with `data-reveal` and the CSS in `src/styles.css` animates them; never per-component animation wrappers. Why: one observer, no class-name clashes with React, and text shows normally without JS or with reduced motion.
