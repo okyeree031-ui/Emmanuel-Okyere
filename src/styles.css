@@ -337,3 +337,120 @@
   translate: 0 28px;
   filter: blur(6px);
 }
+
+/* Section headings are uncovered line by line, left to right (bands of one line each). */
+@property --w1 { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@property --w2 { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@property --w3 { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@property --w4 { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@property --w5 { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@property --w6 { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+
+[data-wipe] {
+  --line: var(--lh, 1em);
+  --band: calc(var(--line) + 0.12em);
+  mask-image:
+    linear-gradient(#000, #000), linear-gradient(#000, #000), linear-gradient(#000, #000),
+    linear-gradient(#000, #000), linear-gradient(#000, #000), linear-gradient(#000, #000);
+  mask-repeat: no-repeat;
+  mask-clip: no-clip;
+  mask-position:
+    0 0,
+    0 var(--line),
+    0 calc(var(--line) * 2),
+    0 calc(var(--line) * 3),
+    0 calc(var(--line) * 4),
+    0 calc(var(--line) * 5);
+  mask-size:
+    var(--w1) var(--band),
+    var(--w2) var(--band),
+    var(--w3) var(--band),
+    var(--w4) var(--band),
+    var(--w5) var(--band),
+    var(--w6) var(--band);
+}
+
+[data-wipe][data-reveal="pending"] {
+  opacity: 1;
+  translate: none;
+  filter: none;
+  --w1: 0%;
+  --w2: 0%;
+  --w3: 0%;
+  --w4: 0%;
+  --w5: 0%;
+  --w6: 0%;
+}
+
+[data-wipe][data-reveal="in"] {
+  transition:
+    --w1 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+    --w2 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.18s,
+    --w3 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.36s,
+    --w4 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.54s,
+    --w5 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.72s,
+    --w6 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.9s;
+}
+
+/* Opening screen: the name is drawn, filled, then the screen opens from the centre. */
+@property --hole { syntax: "<percentage>"; inherits: false; initial-value: -1%; }
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background-color: var(--foreground);
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 0.6%));
+  animation: intro-open 0.9s cubic-bezier(0.65, 0, 0.35, 1) 1.7s forwards;
+}
+
+.intro-name {
+  font-family: var(--font-sans);
+  font-size: 58px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  fill: var(--background);
+  fill-opacity: 0;
+  stroke: var(--accent);
+  stroke-width: 1.2;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation:
+    intro-draw 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards,
+    intro-fill 0.5s ease-out 1s forwards;
+}
+
+@keyframes intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes intro-fill {
+  to {
+    fill-opacity: 1;
+    stroke-opacity: 0;
+  }
+}
+
+@keyframes intro-open {
+  to {
+    --hole: 100%;
+    visibility: hidden;
+  }
+}
+
+/* The name in the contact band travels and grows into place (see use-scroll-glide). */
+.footer-glide {
+  transform-origin: left bottom;
+  transform: translateY(calc((1 - var(--glide, 1)) * -7rem)) scale(calc(0.4 + 0.6 * var(--glide, 1)));
+  opacity: calc(0.3 + 0.7 * var(--glide, 1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}

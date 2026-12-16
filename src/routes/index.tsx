@@ -3,6 +3,7 @@ import type Lenis from "lenis";
 import { useEffect, useRef, useState } from "react";
 
 import { ContactPanel, type BriefPreset } from "../components/portfolio/contact-panel";
+import { Intro } from "../components/portfolio/intro";
 import { Marquee } from "../components/portfolio/marquee";
 import { primaryButton } from "../components/portfolio/section";
 import {
@@ -104,6 +105,7 @@ function Index() {
 
   return (
     <div className="bg-background">
+      <Intro />
       <header className="fixed inset-x-0 top-0 z-30 border-b border-border bg-background/85 px-(--gutter) backdrop-blur-md">
         <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-4">
           <a href="#top" className="font-display text-[clamp(18px,5.6vw,24px)] tracking-tight whitespace-nowrap">

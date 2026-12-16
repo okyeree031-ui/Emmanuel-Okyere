@@ -40,3 +40,5 @@ use the editor.
 
 ## Scroll text reveal
 - `useScrollReveal` (called once in the index route) marks the innermost text blocks below the fold with `data-reveal` and the CSS in `src/styles.css` animates them; never per-component animation wrappers. Why: one observer, no class-name clashes with React, and text shows normally without JS or with reduced motion.
+- Section headings (`h2`) get `data-wipe` from the same hook and are uncovered line by line with a CSS mask of line bands (`--w1`…`--w6`, `--lh`); never split heading text into extra DOM nodes. Why: React keeps owning the text.
+- Other motion: the opening screen (`Intro`) is CSS-only, `CountUp` animates a figure's text node, and `useScrollGlide` writes `--glide` for the footer name; each is skipped for reduced motion and shows the final state without JS. Why: content must never depend on an animation finishing.

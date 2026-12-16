@@ -1,5 +1,5 @@
 import { ArrowUpRight, Plus } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import {
   CONTACT,
@@ -10,6 +10,8 @@ import {
   TIERS,
   type Filter,
 } from "@/data/portfolio";
+import { useScrollGlide } from "@/hooks/use-scroll-glide";
+import { CountUp } from "./count-up";
 import { accentButton, ghostButton, h2Class, Kicker, primaryButton, Section } from "./section";
 
 export { Hero } from "./hero";
@@ -268,7 +270,7 @@ export function PriceSection({ onBudget }: { onBudget: (budget: string) => void 
             <p className="@container mt-10">
               <span className="block text-sm opacity-70">from</span>
               <span className="block font-condensed text-[clamp(2.25rem,15cqw,4.5rem)] leading-none font-bold whitespace-nowrap">
-                {tier.price}
+                <CountUp text={tier.price} />
               </span>
             </p>
             <p className="mt-5 opacity-80">{tier.line}</p>
@@ -305,6 +307,9 @@ export function PriceSection({ onBudget }: { onBudget: (budget: string) => void 
 }
 
 export function ContactSection({ onBrief }: { onBrief: () => void }) {
+  const glideRef = useRef<HTMLDivElement>(null);
+  useScrollGlide(glideRef);
+
   return (
     <section id="contact" className="bg-foreground px-(--gutter) pt-(--section) pb-8 text-background">
       <div className="mx-auto w-full max-w-[1440px]">
@@ -369,7 +374,14 @@ export function ContactSection({ onBrief }: { onBrief: () => void }) {
           </dl>
         </div>
 
-        <footer className="mt-24 flex flex-wrap items-center justify-between gap-4 border-t border-background/20 pt-6 text-sm">
+        {/* The name travels and grows into place as the page reaches its end. */}
+        <div ref={glideRef} className="mt-24" aria-hidden="true">
+          <div className="footer-glide font-display text-[clamp(1.5rem,9.3vw,8.75rem)] leading-none tracking-[-0.045em] whitespace-nowrap">
+            Emmanuel Okyere<span className="text-orange">.</span>
+          </div>
+        </div>
+
+        <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-background/20 pt-6 text-sm">
           <p className="opacity-70">
             © 2026 Emmanuel Okyere. Digital marketer and graphic designer. Accra.
           </p>
